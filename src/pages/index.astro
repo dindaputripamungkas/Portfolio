@@ -2,20 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 <BaseLayout current="home" title="Dinda Putri Pamungkas — Junior iOS Developer" description="Portfolio of Dinda Putri Pamungkas, a junior iOS developer and software engineer.">
   <section class="container grid min-h-[calc(100vh-4rem)] content-center gap-10 py-18 lg:grid-cols-[1.2fr_.8fr]">
     <div>
-      <p class="eyebrow">Bogor, Indonesia · Available for early-career opportunities</p>
+      <p class="eyebrow">Bogor, Indonesia</p>
       <h1 class="display mt-5 max-w-4xl text-6xl leading-[.91] sm:text-7xl lg:text-8xl">Dinda Putri<br /><em class="text-moss">Pamungkas</em></h1>
       <p class="mt-7 max-w-xl text-xl leading-8 text-ink/75">Junior iOS Developer <span aria-hidden="true">|</span> Software Engineer</p>
       <p class="mt-4 max-w-2xl text-lg leading-8 text-ink/75">Information Systems graduate and Apple Developer Academy learner with hands-on experience building native iOS features with Swift and SwiftUI.</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <a class="rounded-sm bg-moss px-5 py-3 font-bold text-white hover:bg-ink" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+        <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href={`${base}resume.pdf`}>View resume</a>
         <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a>
         <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
       </div>
-      <p class="mt-5 text-sm text-ink/55">Resume link will appear when the approved PDF is supplied.</p>
     </div>
     <aside class="border-l-0 border-ink/15 pt-2 lg:border-l lg:pl-10" aria-label="Focus areas">
       <p class="eyebrow">Focus areas</p>
@@ -43,5 +44,5 @@ import { projects } from '../data/projects';
 
   <section id="about" class="section bg-ink text-paper"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><p class="eyebrow !text-[#b2d6c9]">About</p><div><h2 class="display text-5xl">A systems thinker learning through making.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-paper/75">I earned an Information Systems degree from Universitas Pembangunan Nasional Veteran Jakarta (GPA 3.88/4.00) and am an Apple Developer Academy learner in 2026. I’m interested in iOS and software engineering, especially when thoughtful technical decisions support a product team’s shared goal.</p></div></div></section>
 
-  <section id="contact" class="section"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Contact</p><h2 class="display mt-3 text-5xl">Let’s connect.</h2></div><div><p class="max-w-xl text-lg leading-8 text-ink/75">For roles, collaboration, or a conversation about iOS development, find me on the platforms below. A direct email link will be added after the preferred address is confirmed.</p><div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-bold text-moss underline underline-offset-4"><a href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a><a href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a></div></div></div></section>
+  <section id="contact" class="section"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Contact</p><h2 class="display mt-3 text-5xl">Let’s connect.</h2></div><div><p class="max-w-xl text-lg leading-8 text-ink/75">For roles, collaboration, or a conversation about iOS development, find me on the platforms below.</p><div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-bold text-moss underline underline-offset-4"><a href="mailto:dindappamungkas@gmail.com">Email</a><a href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a><a href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a></div></div></div></section>
 </BaseLayout>
