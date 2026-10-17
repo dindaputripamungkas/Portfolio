@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #18201e;
+  --color-paper: #fafaf7;
+  --color-mist: #edf1ed;
+  --color-moss: #1d654f;
+  --color-clay: #c65c35;
+  --font-sans: "DM Sans", "Avenir Next", Avenir, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Baskerville", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+::selection { @apply bg-moss text-white; }
+:focus-visible { @apply outline-3 outline-offset-4 outline-clay; }
+.eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em] text-moss; }
+.display { @apply font-serif tracking-[-0.045em]; }
+.container { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+.section { @apply py-18 sm:py-24; }
+.rule { @apply border-t border-ink/15; }

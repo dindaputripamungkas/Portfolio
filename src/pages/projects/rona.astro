@@ -1,0 +1,24 @@
+---
+import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+---
+<CaseStudyLayout title="Rona — Acne Tracker Buddy" subtitle="A collaborative iOS project where I implemented the Skincare Routine feature within a 10-person team over approximately five working days." description="Case study for Rona, an acne tracker buddy." tech={['Swift', 'SwiftUI', 'Vision', 'JSON']} flow={['Product label', 'Vision OCR', 'Ingredient matching', 'Product management']}>
+  <h2>Overview</h2>
+  <p>Rona is a collaborative iOS project centered on an acne-tracking experience. My work focused specifically on the Skincare Routine feature: helping users add and manage products with information drawn from their ingredient labels.</p>
+  <h2>Problem and goal</h2>
+  <p>Reading and organizing product ingredients can be time-consuming. The feature’s goal was to make the first step easier: recognize text from a label, match extracted ingredients to prepared data, and support product management in the app.</p>
+  <h2>My role</h2>
+  <p>Within a team of ten, I owned the Skincare Routine feature. I built its SwiftUI product-management interface, implemented text recognition for ingredient labels with Apple’s Vision framework, created matching logic for extracted ingredients, and prepared supporting ingredient data.</p>
+  <h2>Feature flow</h2>
+  <p>A user provides a product label. Vision reads text from the image, the feature attempts to match extracted ingredients against prepared data, and the user can manage the product through the SwiftUI routine interface.</p>
+  <h2>Data preparation</h2>
+  <p>I collected and transformed skincare ingredient data from the European Commission’s CosIng database into JSON for use by the feature.</p>
+  <h2>Implementation highlights</h2>
+  <ul><li>Created SwiftUI UI for skincare routine and product management.</li><li>Used Apple Vision text recognition for ingredient labels.</li><li>Implemented matching logic for extracted ingredients.</li><li>Validated OCR and matching using real skincare labels.</li></ul>
+  <h2>Outcome</h2>
+  <p>The feature provided a product-management flow connected to OCR-based ingredient extraction and matching.</p>
+  <div class="callout">The acne detection model was team work and is not presented here as my individual contribution. This page does not claim accuracy rates or unverified bug fixes.</div>
+  <h2>What I learned</h2>
+  <p>I gained experience connecting a device capability, prepared data, and a focused interface within a larger team product.</p>
+  <h2>Gallery</h2>
+  <p>Real screenshots have not been supplied yet. This area is intentionally a labeled placeholder and will be replaced with authentic project captures.</p>
+</CaseStudyLayout>

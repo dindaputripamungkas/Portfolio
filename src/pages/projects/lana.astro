@@ -1,0 +1,24 @@
+---
+import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+---
+<CaseStudyLayout title="Lana — Cycling Route Planning App" subtitle="A two-person rebuild of a cycling route-planning concept, completed in a new Xcode project over approximately 15 working days." description="Case study for Lana, a cycling route planning app." tech={['Swift', 'SwiftUI', 'MapKit', 'MVVM']} flow={['Route input', 'Waypoint candidates', 'MapKit cycling directions', 'Route ranking', 'Three route options']}>
+  <h2>Overview</h2>
+  <p>Lana explores a route-planning experience for cyclists. The rebuild focused on helping a person enter a desired distance, see feasible options, and select a route that best fits that target.</p>
+  <h2>Problem and goal</h2>
+  <p>Planning a cycling route around a distance goal can require multiple manual map searches. The goal was to turn that into a clearer flow: generate route candidates, compare their resulting distances, and present choices that are close to the rider’s target.</p>
+  <h2>My role</h2>
+  <p>I worked with one teammate on the rebuild. My contributions were the route-generation logic, route-option ranking, and SwiftUI interfaces for route planning and selection, following an MVVM structure. We used AI-assisted development during implementation.</p>
+  <h2>How it works</h2>
+  <p>The user starts with a target distance. The app produces waypoint candidates, requests cycling directions through MapKit, then ranks the resulting routes by how close they are to the requested distance. The interface presents three route options for the user to consider.</p>
+  <h2>Implementation highlights</h2>
+  <ul><li>Generated candidate routes from waypoint options and MapKit cycling directions.</li><li>Ranked route results by proximity to the user-specified target distance.</li><li>Built SwiftUI screens for entering a target, reviewing routes, and choosing an option.</li></ul>
+  <h2>Constraints and trade-offs</h2>
+  <p>The work was a short rebuild in a fresh Xcode project. The implementation prioritized a usable route-generation and selection flow within the available time.</p>
+  <div class="callout">This case study does not claim SwiftData persistence, automated tests, Xcode Instruments profiling, performance metrics, or an App Store release.</div>
+  <h2>Outcome</h2>
+  <p>The rebuild produced a route-planning flow that generates and compares cycling-route options against a target distance.</p>
+  <h2>What I learned</h2>
+  <p>This project strengthened my experience translating a user goal into a sequence of map and interface decisions, and collaborating on a focused delivery timeline.</p>
+  <h2>Gallery</h2>
+  <p>Real screenshots have not been supplied yet. This area is intentionally a labeled placeholder and will be replaced with authentic project captures.</p>
+</CaseStudyLayout>

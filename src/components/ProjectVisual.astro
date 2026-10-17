@@ -1,0 +1,11 @@
+---
+const { name, label = 'Real product screenshot pending' } = Astro.props;
+---
+<div class="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-sm border border-ink/15 bg-mist p-6" role="img" aria-label={`${name}: ${label}`}>
+  <div class="absolute -right-5 -top-7 h-32 w-32 rounded-full border-[18px] border-moss/15"></div>
+  <div class="absolute -bottom-12 -left-6 h-36 w-36 rounded-full border-[18px] border-clay/15"></div>
+  <div class="relative text-center">
+    <p class="font-serif text-4xl">{name}</p>
+    <p class="mt-2 max-w-52 text-xs leading-5 text-ink/65">{label}</p>
+  </div>
+</div>
