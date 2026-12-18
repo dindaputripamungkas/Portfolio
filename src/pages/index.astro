@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl32skNdLqdmvK?usp=sharing';
 ---
 <BaseLayout current="home" title="Dinda Putri Pamungkas — Junior iOS Developer" description="Portfolio of Dinda Putri Pamungkas, a junior iOS developer and software engineer.">
   <section class="container grid min-h-[calc(100vh-4rem)] content-center gap-10 py-18 lg:grid-cols-[1.2fr_.8fr]">
@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="mt-4 max-w-2xl text-lg leading-8 text-ink/75">Information Systems graduate and Apple Developer Academy learner with hands-on experience building native iOS features with Swift and SwiftUI.</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <a class="rounded-sm bg-moss px-5 py-3 font-bold text-white hover:bg-ink" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-        <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href={`${base}resume.pdf`}>View resume</a>
+        <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">View resume <span class="sr-only">(opens in a new tab)</span></a>
         <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a>
         <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a>
       </div>

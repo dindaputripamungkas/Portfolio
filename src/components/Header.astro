@@ -1,6 +1,7 @@
 ---
 const { current = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl32skNdLqdmvK?usp=sharing';
 ---
 <header class="sticky top-0 z-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
   <div class="container flex min-h-16 items-center justify-between gap-5">
@@ -10,7 +11,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <a class="hover:text-moss" href={`${base}#projects`}>Projects</a>
       <a class="hover:text-moss" href={`${base}#about`}>About</a>
       <a class="hover:text-moss" href={`${base}#contact`}>Contact</a>
-      <a class="border-l border-ink/20 pl-4 hover:text-moss" href={`${base}resume.pdf`}>Resume</a>
+      <a class="border-l border-ink/20 pl-4 hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
     <details class="relative sm:hidden">
       <summary class="cursor-pointer list-none rounded-sm border border-ink/30 px-3 py-2 text-sm font-bold hover:border-moss hover:text-moss">Menu<span class="sr-only">: open primary navigation</span></summary>
@@ -19,7 +20,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#projects`}>Projects</a>
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#about`}>About</a>
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#contact`}>Contact</a>
-        <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}resume.pdf`}>Resume</a>
+        <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
       </nav>
     </details>
   </div>
