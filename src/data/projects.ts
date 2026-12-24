@@ -1,5 +1,5 @@
 export type Project = {
-  slug: 'lana' | 'rona' | 'timero';
+  slug: 'wastra' | 'lana' | 'rona' | 'timero';
   name: string;
   eyebrow: string;
   summary: string;
@@ -8,6 +8,14 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'wastra',
+    name: 'Wastra',
+    eyebrow: 'iPadOS batik tailoring app',
+    summary: 'A cross-functional product that brings an iPadOS experience to the batik tailoring domain.',
+    contribution: 'Led product planning and delivery while contributing as an iOS Developer—turning research and stakeholder feedback into priorities, requirements, and coordinated development work.',
+    stack: ['Project management', 'iPadOS', 'Cross-functional delivery'],
+  },
   {
     slug: 'lana',
     name: 'Lana',
