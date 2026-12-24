@@ -9,7 +9,6 @@ const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl3
     <nav aria-label="Primary navigation" class="hidden items-center gap-4 text-sm font-medium sm:flex sm:gap-6">
       <a class:list={["hover:text-moss", current === 'home' && 'text-moss']} href={base}>Home</a>
       <a class="hover:text-moss" href={`${base}#projects`}>Case studies</a>
-      <a class="hover:text-moss" href={`${base}#about`}>About</a>
       <a class="hover:text-moss" href={`${base}#contact`}>Contact</a>
       <a class="border-l border-ink/20 pl-4 hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
@@ -18,7 +17,6 @@ const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl3
       <nav aria-label="Mobile navigation" class="absolute right-0 top-[calc(100%+.5rem)] grid min-w-44 border border-ink/15 bg-paper p-2 text-sm font-medium shadow-sm">
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={base}>Home</a>
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#projects`}>Case studies</a>
-        <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#about`}>About</a>
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={`${base}#contact`}>Contact</a>
         <a class="rounded-sm px-3 py-2 hover:bg-mist hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a>
       </nav>
