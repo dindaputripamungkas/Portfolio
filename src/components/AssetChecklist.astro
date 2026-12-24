@@ -1,0 +1,21 @@
+---
+type Asset = {
+  format: 'Image to add to Git' | 'HTML table to complete' | 'Content to confirm';
+  item: string;
+  path?: string;
+};
+
+const { assets } = Astro.props as { assets: Asset[] };
+---
+
+<div class="asset-checklist">
+  <p>This case study is structured for the final evidence. Items marked as placeholders are intentionally not presented as completed evidence.</p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead><tr><th>Format</th><th>Needed evidence</th><th>Suggested location</th></tr></thead>
+      <tbody>
+        {assets.map((asset) => <tr><td>{asset.format}</td><td>{asset.item}</td><td>{asset.path ? <code>{asset.path}</code> : '—'}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+</div>

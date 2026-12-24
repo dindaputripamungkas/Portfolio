@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <p class="eyebrow mt-10">Case study</p>
     <div class="mt-3 grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
       <div><h1 class="display text-6xl sm:text-7xl">{title}</h1><p class="mt-4 max-w-2xl text-xl leading-8 text-ink/70">{subtitle}</p></div>
-      <ul class="flex flex-wrap gap-2" aria-label="Technologies used">{tech.map((item: string) => <li class="rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold">{item}</li>)}</ul>
+      <ul class="flex flex-wrap gap-2" aria-label="Project focus areas">{tech.map((item: string) => <li class="rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold">{item}</li>)}</ul>
     </div>
     <div class="mt-12"><ProjectVisual name={title.split(' — ')[0]} label="Real project screenshots will be added here" /></div>
   </section>
@@ -23,5 +23,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   .prose-copy :global(p), .prose-copy :global(li) { margin-top: 1rem; max-width: 42rem; font-size: 1.05rem; line-height: 2rem; color: color-mix(in srgb, #18201e 75%, transparent); }
   .prose-copy :global(ul) { list-style: disc; padding-left: 1.25rem; }
   .prose-copy :global(.callout) { margin-top: 1.5rem; border-left: 2px solid #1d654f; background: #edf1ed; padding: 1.25rem; font-size: .875rem; line-height: 1.75rem; color: color-mix(in srgb, #18201e 75%, transparent); }
+  .prose-copy :global(.asset-checklist) { margin-top: 1.5rem; border: 1px solid color-mix(in srgb, #18201e 15%, transparent); background: #fafaf7; padding: 1.25rem; }
+  .prose-copy :global(.asset-checklist p) { margin-top: 0; font-size: .875rem; line-height: 1.5rem; }
+  .prose-copy :global(table) { width: 100%; min-width: 34rem; border-collapse: collapse; margin-top: 1rem; font-size: .8125rem; line-height: 1.4rem; }
+  .prose-copy :global(th), .prose-copy :global(td) { border-top: 1px solid color-mix(in srgb, #18201e 15%, transparent); padding: .75rem; text-align: left; vertical-align: top; }
+  .prose-copy :global(th) { color: #18201e; font-weight: 700; }
+  .prose-copy :global(td) { color: color-mix(in srgb, #18201e 75%, transparent); }
+  .prose-copy :global(code) { overflow-wrap: anywhere; font-size: .75rem; }
   @media (min-width: 640px) { .prose-copy :global(h2) { font-size: 3rem; } }
 </style>
