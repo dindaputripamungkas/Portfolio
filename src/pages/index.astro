@@ -4,13 +4,13 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl32skNdLqdmvK?usp=sharing';
 ---
-<BaseLayout current="home" title="Dinda Putri Pamungkas — Technical Project Management & Product Engineering" description="Portfolio of Dinda Putri Pamungkas, combining technical project management and product engineering to deliver focused iOS experiences.">
+<BaseLayout current="home" title="Dinda Putri Pamungkas — IT Project Manager, Product Manager & Software Development" description="Portfolio of Dinda Putri Pamungkas, an IT Project Manager and Product Manager with hands-on iOS software-development experience.">
   <section class="container grid min-h-[calc(100vh-4rem)] content-center gap-10 py-18 lg:grid-cols-[1.2fr_.8fr]">
     <div>
-      <p class="eyebrow">Bogor, Indonesia</p>
+      <p class="eyebrow">Bogor, Indonesia · Open to relocation</p>
       <h1 class="display mt-5 max-w-4xl text-6xl leading-[.91] sm:text-7xl lg:text-8xl">Dinda Putri<br /><em class="text-moss">Pamungkas</em></h1>
-      <p class="mt-7 max-w-xl text-xl leading-8 text-ink/75">Technical Project Management <span aria-hidden="true">|</span> Product Engineering</p>
-      <p class="mt-4 max-w-2xl text-lg leading-8 text-ink/75">I coordinate cross-functional product delivery and build iOS experiences—from translating research into requirements to validating usability and improving product flows.</p>
+      <p class="mt-7 max-w-xl text-xl leading-8 text-ink/75">IT Project Manager <span aria-hidden="true">|</span> Product Manager <span aria-hidden="true">|</span> Software Development</p>
+      <p class="mt-4 max-w-2xl text-lg leading-8 text-ink/75">Information Systems graduate with hands-on experience in product development, product testing, and cross-functional project management. I translate user feedback into actionable requirements and contribute to end-to-end iOS product delivery.</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <a class="rounded-sm bg-moss px-5 py-3 font-bold text-white hover:bg-ink" href="#projects">View projects <span aria-hidden="true">↓</span></a>
         <a class="rounded-sm border border-ink/30 px-5 py-3 font-bold hover:border-moss hover:text-moss" href={resumeUrl} target="_blank" rel="noreferrer">View resume <span class="sr-only">(opens in a new tab)</span></a>
@@ -24,6 +24,18 @@ const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl3
         <li>Product planning &amp; delivery</li><li>Technical product execution</li><li>Testing &amp; usability validation</li>
       </ul>
     </aside>
+  </section>
+
+  <section class="border-y border-ink/10 bg-mist py-8">
+    <div class="container">
+      <p class="eyebrow">At a glance</p>
+      <ul class="mt-4 grid gap-4 text-lg font-semibold sm:grid-cols-2 lg:grid-cols-4">
+        <li>6+ iOS &amp; iPadOS applications</li>
+        <li>30 target users engaged in research &amp; testing</li>
+        <li>3 apps released via TestFlight &amp; the App Store</li>
+        <li>1 of 3 projects selected from 100+ apps for the Indonesia Graduation Showcase</li>
+      </ul>
+    </div>
   </section>
 
   <section class="section border-y border-ink/10 bg-paper">
@@ -46,15 +58,15 @@ const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl3
     </div>
   </section>
 
-  <section class="section"><div class="container grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Skills</p><h2 class="display mt-3 text-5xl">Plan well. Build thoughtfully. Improve continuously.</h2></div><div class="grid gap-6 sm:grid-cols-2">
-    <div><h3 class="font-bold">Project management</h3><p class="mt-2 leading-7 text-ink/70">Product requirements, feature prioritization, task coordination, timeline tracking, progress monitoring</p></div>
-    <div><h3 class="font-bold">Product delivery</h3><p class="mt-2 leading-7 text-ink/70">Cross-functional collaboration, stakeholder communication, design-development alignment, problem-solving</p></div>
-    <div><h3 class="font-bold">Product validation</h3><p class="mt-2 leading-7 text-ink/70">User research synthesis, user-flow review, usability improvement, feedback collection, issue reproduction</p></div>
-    <div><h3 class="font-bold">Product engineering</h3><p class="mt-2 leading-7 text-ink/70">Swift, SwiftUI, UIKit, MapKit, Vision, CoreLocation, Swift Concurrency, MVVM, Xcode, Git, GitHub</p></div>
-    <div class="sm:col-span-2"><h3 class="font-bold">Languages</h3><p class="mt-2 leading-7 text-ink/70">Indonesian (fluent); English (advanced, EF SET C1)</p></div>
+  <section class="section"><div class="container grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Skills &amp; tools</p><h2 class="display mt-3 text-5xl">Plan well. Build thoughtfully. Improve continuously.</h2></div><div class="grid gap-6 sm:grid-cols-2">
+    <div><h3 class="font-bold">Product &amp; project management</h3><p class="mt-2 leading-7 text-ink/70">Project planning, task coordination, requirements analysis, product prioritization, progress monitoring, stakeholder communication, cross-functional collaboration</p></div>
+    <div><h3 class="font-bold">Quality assurance &amp; user research</h3><p class="mt-2 leading-7 text-ink/70">Usability testing, product validation, user interviews, user-feedback analysis, problem identification, analytical thinking</p></div>
+    <div><h3 class="font-bold">Tools &amp; collaboration</h3><p class="mt-2 leading-7 text-ink/70">Jira, Confluence, GitHub, Git, Microsoft Excel, Microsoft PowerPoint, TestFlight</p></div>
+    <div><h3 class="font-bold">Development &amp; technologies</h3><p class="mt-2 leading-7 text-ink/70">Swift, SwiftUI, UIKit, MapKit, Python, Xcode, AWS, Azure, Docker, Jenkins</p></div>
+    <div class="sm:col-span-2"><h3 class="font-bold">Languages</h3><p class="mt-2 leading-7 text-ink/70">Indonesian (native); English (C2 proficient, EF SET 77/100)</p></div>
   </div></div></section>
 
-  <section id="about" class="section bg-ink text-paper"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><p class="eyebrow !text-[#b2d6c9]">About</p><div><h2 class="display text-5xl">A systems thinker who helps product work move forward.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-paper/75">I earned an Information Systems degree from Universitas Pembangunan Nasional Veteran Jakarta (GPA 3.88/4.00) and am an Apple Developer Academy learner in 2026. My iOS and software-engineering foundation helps me work closely with development teams, make feasible product decisions, and contribute from planning through validation and execution.</p></div></div></section>
+  <section id="about" class="section bg-ink text-paper"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><p class="eyebrow !text-[#b2d6c9]">About</p><div><h2 class="display text-5xl">A systems thinker who helps product work move forward.</h2><p class="mt-7 max-w-2xl text-lg leading-8 text-paper/75">I earned an Information Systems degree from Universitas Pembangunan Nasional Veteran Jakarta (GPA 3.88/4.00) and was selected for Apple Developer Academy’s fully funded 10-month program. My iOS and software-development foundation helps me work closely with development teams, make feasible product decisions, and contribute from planning through validation and execution.</p></div></div></section>
 
-  <section id="contact" class="section"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Contact</p><h2 class="display mt-3 text-5xl">Let’s move a good product forward.</h2></div><div><p class="max-w-xl text-lg leading-8 text-ink/75">For technical project management, product engineering, iOS, or cross-functional delivery opportunities, find me on the platforms below.</p><div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-bold text-moss underline underline-offset-4"><a href="mailto:dindappamungkas@gmail.com">Email</a><a href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a><a href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a></div></div></div></section>
+  <section id="contact" class="section"><div class="container grid gap-8 lg:grid-cols-[.8fr_1.2fr]"><div><p class="eyebrow">Contact</p><h2 class="display mt-3 text-5xl">Let’s move a good product forward.</h2></div><div><p class="max-w-xl text-lg leading-8 text-ink/75">For IT project management, product management, software development, or cross-functional delivery opportunities, find me on the platforms below.</p><div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 font-bold text-moss underline underline-offset-4"><a href="mailto:dindappamungkas@gmail.com">Email</a><a href="https://github.com/dindaputripamungkas" target="_blank" rel="noreferrer">GitHub <span class="sr-only">(opens in a new tab)</span></a><a href="https://linkedin.com/in/dindappamungkas" target="_blank" rel="noreferrer">LinkedIn <span class="sr-only">(opens in a new tab)</span></a></div></div></div></section>
 </BaseLayout>
