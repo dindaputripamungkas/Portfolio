@@ -1,43 +1,39 @@
 ---
-import AssetChecklist from '../../components/AssetChecklist.astro';
 import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<CaseStudyLayout title="Lana — Cycling Route Planning App" subtitle="A two-person rebuild of a cycling route-planning concept, completed in a new Xcode project over approximately 15 working days." description="Case study for Lana, a cycling route planning app." tech={['Swift', 'SwiftUI', 'MapKit', 'MVVM']} flow={['Target-distance input', 'Waypoint candidates', 'MapKit cycling directions', 'Route ranking', 'Three route options']}>
-  <h2>Overview</h2>
-  <p><strong>Role:</strong> iOS Developer. <strong>Team:</strong> two people. <strong>Timeline:</strong> approximately 15 working days. <strong>Platform:</strong> iOS.</p>
-  <p>Lana is a cycling route-planning concept. The rebuild focused on helping a cyclist enter a desired distance, compare feasible options, and select a route that best fits the target.</p>
-  <p>I built route-generation logic, route-option ranking, and SwiftUI planning and selection interfaces using an MVVM structure.</p>
+<CaseStudyLayout
+  slug="lana"
+  title="Lana — Cycling Route Planning App"
+  subtitle="Lana starts from how far a cyclist wants to ride, then suggests routes ranked by how close they come to that distance."
+  description="How two people built Lana, an iOS app that generates and ranks cycling routes for a target distance, in about 15 working days."
+  tech={['Swift', 'SwiftUI', 'MapKit', 'MVVM']}
+  flow={['Enter a target distance', 'Generate waypoint candidates', 'Request cycling directions', 'Rank by distance', 'Choose a route and ride']}
+  facts={[['My role', 'iOS Developer'], ['Team', '2 people'], ['Timeline', 'About 15 working days'], ['Presented at', 'Apple Developer Academy exhibition']]}
+>
+  <h2>The problem</h2>
+  <p>Map apps are built around a destination. A cyclist who wants to ride a set distance has to search, measure, and adjust the route by hand. Lana starts from the distance instead.</p>
 
-  <h2>Problem &amp; opportunity</h2>
-  <p>Planning a cycling route around a distance goal can require multiple manual map searches. Lana explored a clearer flow: generate candidates, compare their distances, and present choices close to the rider’s target.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the target user profile, evidence behind the problem, and the specific route-planning context the concept addressed.</div>
+  <h2>From distance to ride</h2>
+  <p>The cyclist chooses a loop or a ride from A to B, enters a target distance, and sets the start point. Lana returns a list of options with distance, estimated time, and number of intersections, and marks the one closest to the target.</p>
+  <p>Once a route is chosen, the app guides the rider turn by turn and shows time, speed, and distance left. An Apple Watch view shows the next turn.</p>
+  <figure class="grid grid-cols-[.42fr_.58fr] items-center gap-[6%] rounded-lg bg-[#f9dcda] p-[7%]">
+    <img src={`${base}images/lana/navigation.webp`} width="582" height="1181" loading="lazy" alt="Lana navigation on iPhone: a map with the route in blue, the next instruction, and a panel with timer, speed and distance left." />
+    <img src={`${base}images/lana/watch.webp`} width="888" height="636" loading="lazy" alt="Two Apple Watch screens: a left turn in 63 metres, and a saved 19 km route with a Navigate button." />
+  </figure>
 
-  <h2>Research</h2>
-  <div class="callout"><strong>Placeholder:</strong> no research activity is currently documented for this rebuild. Add an objective, questions, method, participants, and findings only if research or user feedback was actually part of the project.</div>
+  <h2>What I built</h2>
+  <ul>
+    <li><strong>Route generation:</strong> the app creates waypoint candidates and asks MapKit for cycling directions between them.</li>
+    <li><strong>Ranking:</strong> each result is scored by how close its real distance is to the target.</li>
+    <li><strong>Planning screens:</strong> SwiftUI views for entering a distance, comparing routes, and choosing one, structured with MVVM.</li>
+  </ul>
+  <p>Turn-by-turn navigation and the Apple Watch view were my teammate’s work.</p>
 
-  <h2>Ideation &amp; prioritization</h2>
-  <p>The selected concept centered on a target-distance input and three ranked route options. Within the short delivery window, the work prioritized a usable route-generation and selection flow over broader product scope.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the alternatives considered, why three options were chosen, and any feature deferred because of time, mapping constraints, or feasibility.</div>
+  <h2>Decisions and trade-offs</h2>
+  <p>Lana was a rebuild of an earlier concept in a new Xcode project. With about 15 working days and two people, we put a working route-generation and selection flow ahead of a wider feature set.</p>
+  <p>The distance of a route is only known once MapKit returns it. So the app generates several candidates first and ranks them afterwards.</p>
 
-  <h2>Delivery &amp; development</h2>
-  <p>The user enters a target distance. The app generates waypoint candidates, requests cycling directions through MapKit, and ranks resulting routes by proximity to the requested distance. SwiftUI screens support target entry, route review, and selection.</p>
-  <ul><li>Generated candidate routes from waypoint options and MapKit cycling directions.</li><li>Ranked route results by proximity to the user-specified target distance.</li><li>Built route planning and selection interfaces in SwiftUI with MVVM.</li></ul>
-  <div class="callout"><strong>Placeholder:</strong> add a system-flow diagram and, if available, a concise requirement or acceptance-criteria excerpt. This case study does not claim persistence, automated tests, profiling, performance metrics, or an App Store release.</div>
-
-  <h2>Validation &amp; iteration</h2>
-  <p>The implementation was iterated within the 15-working-day rebuild, with the route-generation and selection flow prioritized for delivery.</p>
-  <div class="callout"><strong>Placeholder:</strong> add documented test scenarios, route examples, development findings, and before-and-after evidence. Do not present automated or user testing unless it occurred.</div>
-
-  <h2>Outcome &amp; learning</h2>
-  <p>The rebuild produced a flow that generates and compares cycling-route options against a target distance. It was presented during the Apple Developer Academy Exhibition.</p>
-  <p>I strengthened my experience translating a user goal into map and interface decisions, working through technical constraints, and delivering within a focused timeline.</p>
-
-  <h2>Evidence to complete</h2>
-  <AssetChecklist assets={[
-    { format: 'Image to add to Git', item: '3–4 authentic screens: target input, route generation, ranked options, and selected route.', path: 'public/images/lana/screens-01.png' },
-    { format: 'Image to add to Git', item: 'Diagram of the route-generation and ranking flow.', path: 'public/images/lana/route-flow.png' },
-    { format: 'Image to add to Git', item: 'Before-and-after route option or interface comparison, only if it documents a real iteration.', path: 'public/images/lana/iteration-before-after.png' },
-    { format: 'HTML table to complete', item: 'Route test scenarios: target distance, route returned, expected result, actual result, and notes.' },
-    { format: 'Content to confirm', item: 'Research evidence, user testing, and public demo/repository link.' },
-  ]} />
+  <h2>Outcome</h2>
+  <p>The rebuild takes a target distance and returns ranked routes to choose from. Along the way, we improved the route-generation algorithm and the app’s architecture based on what we found during development. I presented the app at the Apple Developer Academy exhibition.</p>
 </CaseStudyLayout>

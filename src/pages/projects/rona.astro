@@ -1,42 +1,41 @@
 ---
-import AssetChecklist from '../../components/AssetChecklist.astro';
 import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+import RonaFlow from '../../components/RonaFlow.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<CaseStudyLayout title="Rona — Acne Tracker Buddy" subtitle="A collaborative iOS project where I implemented the Skincare Routine feature within a 10-person team over approximately five working days." description="Case study for Rona, an acne tracker buddy." tech={['Swift', 'SwiftUI', 'Vision', 'JSON']} flow={['Product label', 'Vision OCR', 'Ingredient matching', 'Product management']}>
-  <h2>Overview</h2>
-  <p><strong>Role:</strong> iOS Developer, owner of the Skincare Routine feature. <strong>Team:</strong> 10 people. <strong>Timeline:</strong> approximately five working days. <strong>Platform:</strong> iOS.</p>
-  <p>Rona is an acne-tracking product. My work focused on the Skincare Routine feature, which helps users add and manage products using information from ingredient labels.</p>
+<CaseStudyLayout
+  slug="rona"
+  title="Rona — Acne Tracker Buddy"
+  subtitle="Rona scans the user’s face, tracks acne over time, and shows ingredients that may help. I owned its skincare routine feature, which reads ingredients from a product label so the user does not have to type them."
+  description="How the skincare routine feature in Rona reads a product label, matches its ingredients, and adds the product to a routine."
+  tech={['Swift', 'SwiftUI', 'Vision', 'Data preparation']}
+  flow={['Photograph the product label', 'Read the text with Vision', 'Match the ingredients', 'Manage products in a routine']}
+  facts={[['My role', 'iOS Developer, feature owner'], ['Team', '10 people'], ['Timeline', 'About 5 working days'], ['Platform', 'iOS']]}
+>
+  <h2>The problem</h2>
+  <p>Ingredient lists are long, printed small, and slow to copy by hand. The feature had to make adding a product quick enough to be part of a routine.</p>
 
-  <h2>Problem &amp; opportunity</h2>
-  <p>Reading and organizing product ingredients can be time-consuming. The feature aimed to make the first step easier: extract label text, match ingredients against prepared data, and support product management in the app.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the target user profile, the validated user pain point, and the reason this feature was prioritized within the wider Rona product.</div>
+  <h2>What I built</h2>
+  <ul>
+    <li><strong>Label reading:</strong> text recognition for ingredient labels with Apple’s Vision framework.</li>
+    <li><strong>Ingredient matching:</strong> logic that compares the recognized text with known ingredients.</li>
+    <li><strong>Ingredient data:</strong> records collected from the European Commission’s CosIng database and transformed into JSON for the app.</li>
+    <li><strong>Product management:</strong> SwiftUI screens for adding and managing products in a routine.</li>
+  </ul>
+  <RonaFlow />
+  <p>In the app, the Skincare tab lists ingredients matched to the user’s detected acne type, with a short explanation of each, above the products they use now.</p>
+  <p>The acne-detection model in Rona was my teammates’ work.</p>
 
-  <h2>Research</h2>
-  <div class="callout"><strong>Placeholder:</strong> no research method or participant data is currently documented for this feature. Add the objective, questions, method, participant profile/count, and findings only when confirmed.</div>
+  <h2>The wider app</h2>
+  <p>Rona was built by a team of 10. Beyond skincare, users can compare two scans side by side and follow each acne type over time.</p>
+  <figure>
+    <div class="overflow-hidden rounded-lg bg-[#dcd6f3] px-[7%] pt-[6%]"><img class="block" src={`${base}images/rona/progress.webp`} width="1980" height="781" loading="lazy" alt="Three Rona screens on iPhone: the logo, a comparison of two face scans with the skin score rising from 50 to 60, and a report charting six acne types over a week." /></div>
+    <figcaption>Opening screen, scan comparison, and weekly report. Design examples with sample data.</figcaption>
+  </figure>
 
-  <h2>Ideation &amp; prioritization</h2>
-  <p>The selected flow connected a product label to OCR, ingredient matching, and product management. This kept the feature focused on turning label information into a usable routine-management step.</p>
-  <div class="callout"><strong>Placeholder:</strong> add alternatives considered, the key feature decisions, and the scope deliberately excluded during the five-day implementation.</div>
+  <h2>How I checked it</h2>
+  <p>I tested text recognition and ingredient matching on real skincare labels.</p>
 
-  <h2>Delivery &amp; development</h2>
-  <p>I built the SwiftUI product-management interface, implemented Apple Vision text recognition for ingredient labels, created matching logic for extracted ingredients, and prepared supporting JSON data from the European Commission’s CosIng database.</p>
-  <ul><li>Created SwiftUI UI for skincare routine and product management.</li><li>Used Apple Vision text recognition for ingredient labels.</li><li>Implemented ingredient-matching logic for extracted text.</li><li>Collected and transformed CosIng ingredient data into JSON.</li></ul>
-  <div class="callout">The acne-detection model was team work and is not presented as my individual contribution.</div>
-
-  <h2>Validation &amp; iteration</h2>
-  <p>I validated OCR and ingredient matching with real skincare labels.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the number/type of labels tested, documented test cases, examples of mismatches or OCR limitations, the resulting changes, and before-and-after captures if available. Do not add accuracy rates without measured evidence.</div>
-
-  <h2>Outcome &amp; learning</h2>
-  <p>The delivered feature connected OCR-based ingredient extraction and matching to a focused product-management flow. I gained experience connecting a device capability, prepared data, and a user-facing interface within a larger team product.</p>
-  <div class="callout"><strong>Placeholder:</strong> confirm any final release, demo, user-test, or feature-adoption outcome.</div>
-
-  <h2>Evidence to complete</h2>
-  <AssetChecklist assets={[
-    { format: 'Image to add to Git', item: '3–4 authentic screens: label capture, OCR result, ingredient match, and product-management flow.', path: 'public/images/rona/screens-01.png' },
-    { format: 'Image to add to Git', item: 'Diagram of the label → OCR → matching → product-management flow.', path: 'public/images/rona/ocr-flow.png' },
-    { format: 'Image to add to Git', item: 'Before-and-after capture showing a real validation-driven improvement, if available.', path: 'public/images/rona/iteration-before-after.png' },
-    { format: 'HTML table to complete', item: 'OCR and matching test cases: label type, expected ingredient, result, issue, and fix or decision.' },
-    { format: 'Content to confirm', item: 'Research details, number of labels tested, and final release/demo link.' },
-  ]} />
+  <h2>Outcome</h2>
+  <p>The finished feature connects a photo of a label to a saved product in the user’s routine. I delivered it in about five working days, from the ingredient data to the interface.</p>
 </CaseStudyLayout>

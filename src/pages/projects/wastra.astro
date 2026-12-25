@@ -1,43 +1,67 @@
 ---
-import AssetChecklist from '../../components/AssetChecklist.astro';
 import CaseStudyLayout from '../../components/CaseStudyLayout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<CaseStudyLayout title="Wastra — iPadOS Batik Tailoring App" subtitle="A cross-functional iPadOS product for the batik tailoring domain, where I worked as Project Manager and iOS Developer." description="Case study for Wastra, an iPadOS batik tailoring app." tech={['Project management', 'iPadOS', 'Cross-functional delivery']} flow={['Research and stakeholder feedback', 'Requirements and feature priorities', 'Design and development coordination', 'Validation and release preparation']}>
-  <h2>Overview</h2>
-  <p><strong>Role:</strong> Project Manager &amp; iOS Developer. <strong>Platform:</strong> iPadOS. <strong>Context:</strong> a cross-functional product in the batik tailoring domain.</p>
-  <p>Wastra brought design and iOS development work around a shared product direction. I led product planning and delivery while contributing to the iOS work.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the project duration, team size and roles, target users, live/TestFlight status, and any public demo or repository link.</div>
+<CaseStudyLayout
+  slug="wastra"
+  title="Wastra — iPadOS Batik Tailoring App"
+  subtitle="Wastra turns a shirt design and body measurements into a sewing pattern, then helps the tailor plan it on batik fabric. I managed the project and worked hands-on across the app’s features."
+  description="How a five-person team built Wastra, an iPadOS pattern-making app for batik tailors, and what testing with six tailors changed."
+  tech={['Project management', 'Requirements', 'Usability testing', 'SwiftUI', 'iPadOS']}
+  flow={['Open or create an order', 'Choose the shirt design', 'Enter measurements', 'Check the pattern', 'Place it on the fabric']}
+  facts={[['My role', 'Project Manager and iOS Developer'], ['Team', '5 people, design and iOS'], ['Timeline', 'About 2 months'], ['Tested with', '6 tailors']]}
+>
+  <h2>The problem</h2>
+  <p>A made-to-measure shirt starts with a pattern: every piece has to be drafted from the customer’s measurements before any fabric is cut. Batik adds a second problem, because where each piece sits on the cloth decides how the motif looks on the finished shirt.</p>
+  <p>Wastra brings both steps to the iPad. Pattern drafting and fabric analysis run on the device, so customer measurements and fabric photos are not sent to a server.</p>
 
-  <h2>Problem &amp; opportunity</h2>
-  <p>Wastra explored an iPadOS experience for the batik tailoring domain. The product work began by translating user-research findings and stakeholder feedback into a direction the team could design and build.</p>
-  <div class="callout"><strong>Placeholder:</strong> describe the specific user problem, the point of friction in the tailoring workflow, and the opportunity that Wastra chose to address.</div>
+  <h2>From order to pattern</h2>
+  <h3>Keep every order in one place</h3>
+  <p>Each order shows the customer, the deadline, and its stage: shirt design, measuring, sewing, or finished. The tailor can filter by stage or open one customer’s orders.</p>
+  <figure>
+    <img src={`${base}images/wastra/orders.webp`} width="1800" height="1378" loading="lazy" alt="Wastra order list on iPad: six orders shown as batik fabric cards with a stage, customer and deadline, beside a sidebar of stages and customers." />
+    <figcaption>All orders, sorted into stages.</figcaption>
+  </figure>
+  <h3>Design the shirt</h3>
+  <p>The tailor picks each part from a small set of options: hem, collar, sleeves, front opening, and pocket. The drawing updates with each choice.</p>
+  <figure>
+    <img src={`${base}images/wastra/design.webp`} width="1800" height="1378" loading="lazy" alt="Wastra shirt design screen on iPad: a list of shirt parts, four chest pocket options, and a line drawing of the shirt with the chosen square pocket." />
+    <figcaption>Choosing a chest pocket.</figcaption>
+  </figure>
+  <h3>Enter the measurements</h3>
+  <p>Body size and ease, the extra room added for comfort, are entered separately and the app adds them up. The tailor can also write notes on the shirt drawing.</p>
+  <figure>
+    <img src={`${base}images/wastra/measurements.webp`} width="1800" height="1378" loading="lazy" alt="Wastra measurement screen on iPad: fields for neck, shoulder, chest, waist, length and arm, with ease added to some of them, beside a shirt drawing for notes." />
+    <figcaption>Measurements on the left, notes on the right.</figcaption>
+  </figure>
+  <h3>Check the pattern</h3>
+  <p>Wastra drafts every piece of the shirt with its dimensions, seam allowance, and cutting instructions. The tailor can look at one piece at a time, then export the pattern as a PDF.</p>
+  <figure>
+    <img src={`${base}images/wastra/pattern.webp`} width="1800" height="1378" loading="lazy" alt="Wastra pattern preview on iPad: back, front, sleeve, collar and pocket pieces drawn with their measurements in centimetres." />
+    <figcaption>The drafted pieces, with dimensions in centimetres.</figcaption>
+  </figure>
+  <h3>Place it on the batik</h3>
+  <p>The pieces sit on a photo of the real fabric, at the fabric’s real size. As the tailor moves or rotates a piece, the front and back of the shirt show how the motif will fall. The screen at the top of this page is that step, on a cloth of 1,100 × 1,900 mm.</p>
 
-  <h2>Research</h2>
-  <p>I used user-research findings and stakeholder feedback to inform product requirements and feature priorities.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the research objective, key questions, methods, participant count/profile, and 3–5 findings. Only include methods you personally conducted or participated in.</div>
+  <h2>What I did as project manager</h2>
+  <ul>
+    <li>Planned the work, coordinated tasks, and tracked progress for designers and iOS developers.</li>
+    <li>Turned user research and stakeholder feedback into requirements and development priorities.</li>
+    <li>Worked with the team on feature implementation, product validation, and release preparation.</li>
+  </ul>
 
-  <h2>Ideation &amp; prioritization</h2>
-  <p>I translated research and stakeholder input into actionable requirements, feature priorities, and development tasks. The aim was to give design and development teams a clear, shared basis for delivery.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the chosen product concept, key features, prioritization rationale, and any feature deliberately deferred because of time or feasibility.</div>
+  <h2>What I built</h2>
+  <p>I worked hands-on across all of the app’s features. These are three examples:</p>
+  <ul>
+    <li><strong>Fabric calibration:</strong> the step that marks the corners of a fabric photo so pattern pieces can be placed at real size.</li>
+    <li><strong>Live shirt preview:</strong> a view that shows how the batik motif falls on the shirt as pieces move on the fabric.</li>
+    <li><strong>Pattern dimensions:</strong> measurement labels on the pattern preview and in the exported PDF.</li>
+  </ul>
 
-  <h2>Delivery &amp; development</h2>
-  <p>I managed planning, task coordination, timelines, and progress monitoring. I coordinated designers and iOS developers so feature implementation stayed aligned with agreed product requirements, while also contributing to the product’s iOS delivery.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the planning cadence, tools used (for example Jira or GitHub Projects), your specific iOS ownership, and a concise PRD or user-flow excerpt.</div>
+  <h2>What testing changed</h2>
+  <p>We tested with 6 tailors. Their feedback showed that the drafted shape had to be more precise and closer to a men’s shirt.</p>
+  <p>We changed the pattern algorithm: the darts came out, and so did the rounded shaping.</p>
 
-  <h2>Validation &amp; iteration</h2>
-  <p>I supported product validation, usability improvements, and release preparation as the product progressed.</p>
-  <div class="callout"><strong>Placeholder:</strong> add the flows tested, test cases, feedback/results, what changed after validation, and whether the team performed a release sign-off. Do not add a before-and-after claim without the original evidence.</div>
-
-  <h2>Outcome &amp; learning</h2>
-  <p>I represented the team at the Indonesia Graduation Showcase, presenting Wastra and demonstrating its business and social impact to industry stakeholders. The project strengthened my experience connecting research, planning, design collaboration, and technical delivery.</p>
-  <div class="callout"><strong>Placeholder:</strong> confirm the final product status and add any factual release, adoption, or showcase outcome.</div>
-
-  <h2>Evidence to complete</h2>
-  <AssetChecklist assets={[
-    { format: 'Image to add to Git', item: '3–5 authentic iPad screens covering the core user flow.', path: 'public/images/wastra/screens-01.png' },
-    { format: 'Image to add to Git', item: 'A user flow, prioritization board, or a redacted PRD excerpt.', path: 'public/images/wastra/product-flow.png' },
-    { format: 'Image to add to Git', item: 'Showcase or product-validation photo, if you have consent to publish it.', path: 'public/images/wastra/showcase.jpg' },
-    { format: 'HTML table to complete', item: 'Research objective, methods, participants, findings, and product implications.' },
-    { format: 'HTML table to complete', item: 'Test cases, results, and the changes made after validation.' },
-  ]} />
+  <h2>Outcome</h2>
+  <p>Wastra was selected as 1 of 3 projects from 100+ applications across Indonesia for the Indonesia Graduation Showcase 2026. I represented the team there and presented the product to the Minister of Industry.</p>
 </CaseStudyLayout>

@@ -1,12 +1,12 @@
 ---
 const { current = '' } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const resumeUrl = 'https://drive.google.com/drive/folders/1bIzAeJNTR2xMrWRydcbl32skNdLqdmvK?usp=sharing';
+const resumeUrl = `${base}resume.pdf`;
 ---
 <header class="sticky top-0 z-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
   <div class="container flex min-h-16 items-center justify-between gap-5">
     <a class="font-serif text-xl font-semibold" href={base} aria-label="Dinda Putri Pamungkas home">DP.</a>
-    <nav aria-label="Primary navigation" class="hidden items-center gap-4 text-sm font-medium sm:flex sm:gap-6">
+    <nav aria-label="Primary navigation" class="hidden items-center gap-6 text-sm font-medium sm:flex">
       <a class:list={["hover:text-moss", current === 'home' && 'text-moss']} href={base}>Home</a>
       <a class="hover:text-moss" href={`${base}#projects`}>Case studies</a>
       <a class="hover:text-moss" href={`${base}#contact`}>Contact</a>

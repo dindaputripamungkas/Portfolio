@@ -1,11 +1,23 @@
 ---
-const { name, label = 'Real product screenshot pending' } = Astro.props;
+import type { Project } from '../data/projects';
+const { slug } = Astro.props as { slug: Project['slug'] };
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<div class="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-sm border border-ink/15 bg-mist p-6" role="img" aria-label={`${name}: ${label}`}>
-  <div class="absolute -right-5 -top-7 h-32 w-32 rounded-full border-[18px] border-moss/15"></div>
-  <div class="absolute -bottom-12 -left-6 h-36 w-36 rounded-full border-[18px] border-clay/15"></div>
-  <div class="relative text-center">
-    <p class="font-serif text-4xl">{name}</p>
-    <p class="mt-2 max-w-52 text-xs leading-5 text-ink/65">{label}</p>
-  </div>
-</div>
+{slug === 'wastra' && (
+  <figure>
+    <img class="h-auto w-full" src={`${base}images/wastra/fabric.webp`} width="1800" height="1378" alt="Wastra on iPad: shirt pattern pieces placed on a photo of batik fabric, with front and back previews of the finished shirt." />
+    <figcaption class="mt-3 text-sm text-ink/65">Planning a shirt on batik fabric in Wastra. The app is in Indonesian.</figcaption>
+  </figure>
+)}
+{slug === 'lana' && (
+  <figure>
+    <div class="rounded-lg bg-[#f9dcda] px-[7%] py-[6%]"><img class="h-auto w-full" src={`${base}images/lana/screens.webp`} width="1926" height="1182" alt="Three Lana screens on iPhone: the home screen with a saved route, a form asking for route type, target distance, start and end, and a list of route options with the closest to the target distance marked." /></div>
+    <figcaption class="mt-3 text-sm text-ink/65">Home, creating a 20 km route, and the ranked options.</figcaption>
+  </figure>
+)}
+{slug === 'rona' && (
+  <figure>
+    <div class="rounded-lg bg-[#dcd6f3] px-[7%] py-[6%]"><img class="h-auto w-full" src={`${base}images/rona/screens.webp`} width="1980" height="1248" alt="Three Rona screens on iPhone: a face scan with a guide to move closer, a summary showing skin condition 90 out of 100, and the Skincare tab with matched ingredients and current products." /></div>
+    <figcaption class="mt-3 text-sm text-ink/65">Face scan, summary, and the Skincare tab I worked on.</figcaption>
+  </figure>
+)}
