@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <ul class="flex flex-wrap gap-2" aria-label="Project focus areas">{tech.map((item: string) => <li class="rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold">{item}</li>)}</ul>
     </div>
     <div class="mt-12"><ProjectVisual slug={slug} /></div>
-    <dl class="mt-10 grid gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">{facts.map(([term, detail]: [string, string]) => <div><dt class="text-sm text-ink/65">{term}</dt><dd class="mt-1 font-semibold">{detail}</dd></div>)}</dl>
+    <dl class="mt-10 grid gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">{facts.map(([term, detail, href]: [string, string, string?]) => <div><dt class="text-sm text-ink/65">{term}</dt><dd class="mt-1 font-semibold">{href ? <a class="text-moss underline underline-offset-4" href={href} target="_blank" rel="noreferrer">{detail}<span class="sr-only"> (opens in a new tab)</span></a> : detail}</dd></div>)}</dl>
   </section>
   <article class="container pb-20"><div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><aside class="lg:sticky lg:top-24 lg:self-start"><p class="eyebrow">{flowLabel}</p><ol class="mt-5 space-y-3 border-l border-ink/20 pl-5 text-sm leading-6 text-ink/70">{flow.map((step: string, i: number) => <li><span class="mr-2 font-bold text-moss">0{i + 1}</span>{step}</li>)}</ol></aside><div class="prose-copy"><slot /></div></div></article>
 </BaseLayout>

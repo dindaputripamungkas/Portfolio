@@ -5,17 +5,37 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 <CaseStudyLayout
   slug="wastra"
   title="Wastra — iPadOS Batik Tailoring App"
-  subtitle="Wastra turns a shirt design and body measurements into a sewing pattern, then helps the tailor plan it on batik fabric. I managed the project and worked hands-on across the app’s features."
-  description="How a five-person team built Wastra, an iPadOS pattern-making app for batik tailors, and what testing with six tailors changed."
-  tech={['Project management', 'Requirements', 'Usability testing', 'SwiftUI', 'iPadOS']}
+  subtitle="Wastra turns a shirt design and body measurements into a sewing pattern, then helps the tailor plan it on batik fabric. I managed the team that took it from concept to the App Store."
+  description="How a five-person team took Wastra, an iPadOS pattern-making app for batik tailors, to the App Store, and the decision that changed the project."
+  tech={['Project management', 'User research', 'Usability testing', 'iPadOS']}
   flow={['Open or create an order', 'Choose the shirt design', 'Enter measurements', 'Check the pattern', 'Place it on the fabric']}
-  facts={[['My role', 'Project Manager and iOS Developer'], ['Team', '5 people, design and iOS'], ['Timeline', 'About 2 months'], ['Tested with', '6 tailors']]}
+  facts={[['My role', 'Project Manager'], ['Team', '5 people: 2 designers, 2 developers, and me'], ['Timeline', 'About 2 months'], ['Status', 'On the App Store', 'https://apps.apple.com/id/app/wastra/id6832498973']]}
 >
   <h2>The problem</h2>
   <p>A made-to-measure shirt starts with a pattern: every piece has to be drafted from the customer’s measurements before any fabric is cut. Batik adds a second problem, because where each piece sits on the cloth decides how the motif looks on the finished shirt.</p>
   <p>Wastra brings both steps to the iPad. Pattern drafting and fabric analysis run on the device, so customer measurements and fabric photos are not sent to a server.</p>
 
-  <h2>From order to pattern</h2>
+  <h2>The decision that changed the project</h2>
+  <p>There was no dataset linking shirt photos to sewing patterns, so we first tried an existing open-source model. It was too large, and it sometimes read the shirt wrong: the collar in the pattern was not the collar in the photo.</p>
+  <p>Around week 3, I argued for dropping it. We weighed the pros and cons as a team and checked the new direction against our skills, resources, and time.</p>
+  <p>I led the planning of the research and interviews, and the synthesis of what we found. Together we found the formulas tailors already use to draw pattern lines and curves. Wastra now works from those rules: the tailor picks the shirt parts from a catalogue and enters the measurements, and the pattern adjusts.</p>
+
+  <h2>How I ran the project</h2>
+  <ul>
+    <li><strong>Scope:</strong> other garment types were left out from the start, because we did not have the resources to do them well.</li>
+    <li><strong>Rhythm:</strong> a backlog in Miro, progress updates every day, and a retrospective after each sprint.</li>
+    <li><strong>Technical exploration:</strong> I helped explore which technology fit the project, including the first AI approach. The app’s code was written by our developers.</li>
+  </ul>
+  <p>Even with the change of direction, we finished on time.</p>
+
+  <h2>What testing changed</h2>
+  <p>We tested with 6 tailors. We showed them the pattern and asked whether its shape and size were right for a men’s batik shirt. They told us that men’s shirts have no darts and are cut straighter.</p>
+  <p>We removed the darts and straightened the shape, then showed the pattern again. This time tailors said it was right. Measured against patterns they made themselves, it was at most 1 cm off.</p>
+
+  <h2>Outcome</h2>
+  <p>Wastra is on the <a class="font-semibold text-moss underline underline-offset-4" href="https://apps.apple.com/id/app/wastra/id6832498973" target="_blank" rel="noreferrer">App Store<span class="sr-only"> (opens in a new tab)</span></a>. It was selected as 1 of 3 projects from 100+ applications across Indonesia for the Indonesia Graduation Showcase 2026, where I represented the team and presented the product to the Minister of Industry.</p>
+
+  <h2>Inside the app</h2>
   <h3>Keep every order in one place</h3>
   <p>Each order shows the customer, the deadline, and its stage: shirt design, measuring, sewing, or finished. The tailor can filter by stage or open one customer’s orders.</p>
   <figure>
@@ -42,26 +62,4 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   </figure>
   <h3>Place it on the batik</h3>
   <p>The pieces sit on a photo of the real fabric, at the fabric’s real size. As the tailor moves or rotates a piece, the front and back of the shirt show how the motif will fall. The screen at the top of this page is that step, on a cloth of 1,100 × 1,900 mm.</p>
-
-  <h2>What I did as project manager</h2>
-  <ul>
-    <li>Planned the work, coordinated tasks, and tracked progress for designers and iOS developers.</li>
-    <li>Turned user research and stakeholder feedback into requirements and development priorities.</li>
-    <li>Worked with the team on feature implementation, product validation, and release preparation.</li>
-  </ul>
-
-  <h2>What I built</h2>
-  <p>I worked hands-on across all of the app’s features. These are three examples:</p>
-  <ul>
-    <li><strong>Fabric calibration:</strong> the step that marks the corners of a fabric photo so pattern pieces can be placed at real size.</li>
-    <li><strong>Live shirt preview:</strong> a view that shows how the batik motif falls on the shirt as pieces move on the fabric.</li>
-    <li><strong>Pattern dimensions:</strong> measurement labels on the pattern preview and in the exported PDF.</li>
-  </ul>
-
-  <h2>What testing changed</h2>
-  <p>We tested with 6 tailors. Their feedback showed that the drafted shape had to be more precise and closer to a men’s shirt.</p>
-  <p>We changed the pattern algorithm: the darts came out, and so did the rounded shaping.</p>
-
-  <h2>Outcome</h2>
-  <p>Wastra was selected as 1 of 3 projects from 100+ applications across Indonesia for the Indonesia Graduation Showcase 2026. I represented the team there and presented the product to the Minister of Industry.</p>
 </CaseStudyLayout>

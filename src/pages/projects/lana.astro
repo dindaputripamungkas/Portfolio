@@ -6,10 +6,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   slug="lana"
   title="Lana — Cycling Route Planning App"
   subtitle="Lana starts from how far a cyclist wants to ride, then suggests routes ranked by how close they come to that distance."
-  description="How two people built Lana, an iOS app that generates and ranks cycling routes for a target distance, in about 15 working days."
-  tech={['Swift', 'SwiftUI', 'MapKit', 'MVVM']}
+  description="How Lana, an iOS app that suggests cycling routes for a target distance, came back for a second version, and what I designed and built."
+  tech={['Product design', 'Swift', 'SwiftUI', 'MapKit']}
   flow={['Enter a target distance', 'Generate waypoint candidates', 'Request cycling directions', 'Rank by distance', 'Choose a route and ride']}
-  facts={[['My role', 'iOS Developer'], ['Team', '2 people'], ['Timeline', 'About 15 working days'], ['Presented at', 'Apple Developer Academy exhibition']]}
+  facts={[['My role', 'Designer and iOS Developer'], ['Team', '2 people on the second version'], ['Timeline', 'About 15 working days for the second version'], ['Presented at', 'Apple Developer Academy exhibition']]}
 >
   <h2>The problem</h2>
   <p>Map apps are built around a destination. A cyclist who wants to ride a set distance has to search, measure, and adjust the route by hand. Lana starts from the distance instead.</p>
@@ -22,18 +22,17 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <img src={`${base}images/lana/watch.webp`} width="888" height="636" loading="lazy" alt="Two Apple Watch screens: a left turn in 63 metres, and a saved 19 km route with a Navigate button." />
   </figure>
 
-  <h2>What I built</h2>
-  <ul>
-    <li><strong>Route generation:</strong> the app creates waypoint candidates and asks MapKit for cycling directions between them.</li>
-    <li><strong>Ranking:</strong> each result is scored by how close its real distance is to the target.</li>
-    <li><strong>Planning screens:</strong> SwiftUI views for entering a distance, comparing routes, and choosing one, structured with MVVM.</li>
-  </ul>
-  <p>Turn-by-turn navigation and the Apple Watch view were my teammate’s work.</p>
+  <h2>Why we went back to it</h2>
+  <p>Lana started as an earlier challenge at the Academy. That version had a problem no cyclist could ignore: some of its routes crossed the sea.</p>
+  <p>I brought Lana back for a later challenge to fix the routes. With one teammate and about 15 working days, we put a working route flow ahead of a wider feature set.</p>
 
-  <h2>Decisions and trade-offs</h2>
-  <p>Lana was a rebuild of an earlier concept in a new Xcode project. With about 15 working days and two people, we put a working route-generation and selection flow ahead of a wider feature set.</p>
-  <p>The distance of a route is only known once MapKit returns it. So the app generates several candidates first and ranks them afterwards.</p>
+  <h2>What I did</h2>
+  <ul>
+    <li><strong>First version:</strong> I designed the app and coded its views.</li>
+    <li><strong>Second version:</strong> I set up the app’s structure and built the home screen with its map, the saved routes, and the route cards.</li>
+  </ul>
+  <p>The route generation and ranking code, turn-by-turn navigation, and the Apple Watch view were my teammate’s work.</p>
 
   <h2>Outcome</h2>
-  <p>The rebuild takes a target distance and returns ranked routes to choose from. Along the way, we improved the route-generation algorithm and the app’s architecture based on what we found during development. I presented the app at the Apple Developer Academy exhibition.</p>
+  <p>The second version takes a target distance and returns ranked routes to choose from. I presented the app at the Apple Developer Academy exhibition.</p>
 </CaseStudyLayout>
